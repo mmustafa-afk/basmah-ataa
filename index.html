@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بسمة عطاء — منصة العمل التطوعي بثانوية أم سلمة</title>
+
+<!-- خطوط عربية فخمة -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- مكتبات -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<style>
+:root {
+  --primary: #006C35;        /* أخضر سعودي */
+  --primary-dark: #004D26;
+  --primary-light: #00874D;
+  --gold: #C9A961;           /* ذهبي */
+  --gold-light: #E5C989;
+  --gold-dark: #A38240;
+  --cream: #FAF7F2;
+  --bg: #FFFFFF;
+  --text: #1A2E1F;
+  --text-light: #5C6B5F;
+  --border: #E8E2D5;
+  --shadow-sm: 0 2px 8px rgba(0, 108, 53, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 108, 53, 0.1);
+  --shadow-lg: 0 20px 60px rgba(0, 108, 53, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ============= SCREEN MANAGEMENT ============= */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; animation: fadeIn 0.5s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============= WELCOME SCREEN ============= */
+#welcome-screen {
+  background: linear-gradient(135deg, var(--cream) 0%, #F0EBE0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+#welcome-screen::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 108, 53, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+#welcome-screen::after {
+  content: '';
+  position: absolute;
+  bottom: -300px;
+  left: -300px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.welcome-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.welcome-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid var(--gold);
+  position: relative;
+}
+
+.welcome-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  width: 80px;
+  height: 4px;
+  background: var(--primary);
+}
+
+.logo-block {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  box-shadow: var(--shadow-md);
+  border: 3px solid var(--gold);
+}
+
+.logo-text h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+}
+
+.logo-text p {
+  font-size: 14px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.ministry-badge {
+  text-align: center;
+  padding: 12px 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.ministry-badge .icon {
+  font-size: 32px;
+  margin-bottom: 4px;
+}
+
+.ministry-badge .label {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.welcome-hero {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.welcome-tag {
+  display: inline-block;
+  padding: 8px 20px;
+  background: rgba(201, 169, 97, 0.15);
+  color: var(--gold-dark);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  border: 1px solid var(--gold);
+}
+
+.welcome-title {
+  font-family: 'Amiri', serif;
+  font-size: 84px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+.welcome-title .gold-accent {
+  color: var(--gold-dark);
+  position: relative;
+  display: inline-block;
+}
+
+.welcome-subtitle {
+  font-size: 22px;
+  color: var(--text-light);
+  font-weight: 500;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+.welcome-divider {
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 30px auto;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.intro-card {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  border-right: 4px solid var(--primary);
+  position: relative;
+}
+
+.intro-card.gold-border {
+  border-right-color: var(--gold);
+}
+
+.intro-card h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.intro-card h3 .icon {
+  font-size: 28px;
+}
+
+.intro-card p {
+  color: var(--text-light);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.welcome-cta {
+  text-align: center;
+}
+
+.btn-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 50px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-enter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: right 0.5s ease;
+}
+
+.btn-enter:hover::before { right: 100%; }
+.btn-enter:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.btn-enter .arrow {
+  transition: transform 0.3s ease;
+}
+
+.btn-enter:hover .arrow { transform: translateX(-4px); }
+
+/* ============= MAIN APP ============= */
+#main-app {
+  background: var(--cream);
+  min-height: 100vh;
+}
+
+.app-header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.header-logo .logo-mini {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  border: 2px solid var(--gold);
+}
+
+.header-logo h2 {
+  font-family: 'Amiri', serif;
+  font-size: 26px;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.header-logo p {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-tab {
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-light);
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+}
+
+.nav-tab:hover { background: rgba(0, 108, 53, 0.06); color: var(--primary); }
+.nav-tab.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.app-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 30px;
+}
+
+/* ============= PAGE: DASHBOARD ============= */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn 0.4s ease; }
+
+.page-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+
+.page-subtitle {
+  color: var(--text-light);
+  font-size: 16px;
+}
+
+.page-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+.btn-gold { background: var(--gold); color: white; }
+.btn-gold:hover { background: var(--gold-dark); }
+
+.btn-outline {
+  background: white;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: white; }
+
+/* KPI Cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.kpi-card {
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.kpi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 4px;
+}
+
+.kpi-card.green::before { background: linear-gradient(90deg, var(--primary), var(--primary-light)); }
+.kpi-card.gold::before { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+.kpi-card.purple::before { background: linear-gradient(90deg, #6B46C1, #9F7AEA); }
+.kpi-card.coral::before { background: linear-gradient(90deg, #E53E5E, #F687B3); }
+
+.kpi-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.kpi-value {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--primary-dark);
+  line-height: 1;
+  margin-bottom: 6px;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.kpi-label {
+  color: var(--text-light);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.kpi-card.gold .kpi-value { color: var(--gold-dark); }
+
+/* Charts Grid */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.chart-card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.chart-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-title .icon { font-size: 22px; }
+
+.chart-container {
+  position: relative;
+  height: 300px;
+}
+
+.charts-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* Top Volunteers */
+.top-volunteers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.volunteer-rank {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--cream);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.volunteer-rank:hover { background: rgba(0, 108, 53, 0.05); transform: translateX(-4px); }
+
+.rank-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.rank-number.gold { background: linear-gradient(135deg, #FFD700, #C9A961); color: white; }
+.rank-number.silver { background: linear-gradient(135deg, #C0C0C0, #999); color: white; }
+.rank-number.bronze { background: linear-gradient(135deg, #CD7F32, #8B5A2B); color: white; }
+.rank-number.normal { background: var(--primary); color: white; }
+
+.rank-info { flex: 1; min-width: 0; }
+.rank-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rank-count {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.rank-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  max-width: 100px;
+}
+
+.rank-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 3px;
+}
+
+/* ============= PAGE: OPPORTUNITIES ============= */
+.opp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.opp-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.opp-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold);
+}
+
+.opp-card-header {
+  padding: 28px 24px 20px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.opp-card-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.2) 0%, transparent 70%);
+}
+
+.opp-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.opp-card-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  position: relative;
+}
+
+.opp-card-subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+  position: relative;
+}
+
+.opp-card-body { padding: 20px 24px; }
+
+.opp-meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.meta-tag {
+  padding: 4px 12px;
+  background: var(--cream);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  border: 1px solid var(--border);
+}
+
+.meta-tag.gold {
+  background: rgba(201, 169, 97, 0.1);
+  color: var(--gold-dark);
+  border-color: var(--gold);
+}
+
+.opp-desc {
+  font-size: 13px;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.opp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.opp-stat { text-align: center; }
+.opp-stat-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+.opp-stat-label {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* ============= MODAL: OPPORTUNITY DETAILS ============= */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: white;
+  border-radius: 20px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+  padding: 30px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.modal-close:hover { background: rgba(255,255,255,0.3); }
+
+.modal-icon { font-size: 56px; margin-bottom: 12px; }
+.modal-title { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+.modal-subtitle { font-size: 16px; opacity: 0.9; }
+
+.modal-body { padding: 30px; }
+
+.modal-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.info-block {
+  background: var(--cream);
+  padding: 16px;
+  border-radius: 12px;
+  border-right: 3px solid var(--primary);
+}
+.info-block.gold { border-right-color: var(--gold); }
+
+.info-label {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+.info-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.modal-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 24px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.volunteers-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.volunteers-table th {
+  background: var(--primary);
+  color: white;
+  padding: 14px;
+  text-align: right;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.volunteers-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.volunteers-table tr:nth-child(even) { background: var(--cream); }
+.volunteers-table tr:hover { background: rgba(201, 169, 97, 0.05); }
+
+.type-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.type-badge.student {
+  background: rgba(0, 108, 53, 0.1);
+  color: var(--primary);
+}
+
+.type-badge.teacher {
+  background: rgba(201, 169, 97, 0.15);
+  color: var(--gold-dark);
+}
+
+.cert-btn {
+  padding: 5px 12px;
+  background: var(--gold);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cert-btn:hover { background: var(--gold-dark); }
+
+/* ============= PAGE: SEARCH ============= */
+.search-box {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+
+.search-input-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 20px 16px 50px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  background: var(--cream);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+}
+
+.search-icon-svg {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: var(--text-light);
+  pointer-events: none;
+}
+
+.search-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 8px 16px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.filter-pill:hover { background: white; border-color: var(--primary); }
+.filter-pill.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.search-results {
+  background: white;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.search-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-light);
+}
+
+.search-empty .icon { font-size: 64px; margin-bottom: 16px; opacity: 0.3; }
+
+/* ============= CERTIFICATE ============= */
+#certificate-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+#certificate-overlay.active { display: flex; }
+
+.cert-wrapper {
+  max-width: 1000px;
+  width: 100%;
+}
+
+.cert-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cert-actions .btn {
+  background: white;
+}
+
+.certificate {
+  background: white;
+  padding: 60px;
+  border-radius: 12px;
+  position: relative;
+  aspect-ratio: 1.414 / 1;
+  box-shadow: var(--shadow-lg);
+  background-image:
+    linear-gradient(135deg, rgba(201, 169, 97, 0.03) 0%, transparent 50%, rgba(0, 108, 53, 0.03) 100%);
+}
+
+.cert-border-outer {
+  position: absolute;
+  top: 20px; right: 20px; bottom: 20px; left: 20px;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+}
+
+.cert-border-inner {
+  position: absolute;
+  top: 30px; right: 30px; bottom: 30px; left: 30px;
+  border: 1px solid var(--primary);
+}
+
+.cert-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-corner {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 3px solid var(--gold);
+}
+
+.cert-corner.tl { top: 10px; right: 10px; border-bottom: none; border-left: none; }
+.cert-corner.tr { top: 10px; left: 10px; border-bottom: none; border-right: none; }
+.cert-corner.bl { bottom: 10px; right: 10px; border-top: none; border-left: none; }
+.cert-corner.br { bottom: 10px; left: 10px; border-top: none; border-right: none; }
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 0 20px;
+}
+
+.cert-logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  border: 2px solid var(--gold);
+}
+
+.cert-school {
+  text-align: center;
+}
+
+.cert-school h4 {
+  font-family: 'Amiri', serif;
+  font-size: 18px;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+}
+
+.cert-school p { font-size: 12px; color: var(--text-light); }
+
+.cert-title {
+  font-family: 'Amiri', serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 20px 0 10px;
+  letter-spacing: 2px;
+}
+
+.cert-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.cert-divider .line {
+  width: 80px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.cert-divider .star { font-size: 20px; color: var(--gold); }
+
+.cert-text {
+  font-size: 18px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+
+.cert-name {
+  font-family: 'Amiri', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--gold-dark);
+  margin: 12px 0 24px;
+  padding: 12px 30px;
+  display: inline-block;
+  border-bottom: 2px solid var(--gold);
+}
+
+.cert-body {
+  font-size: 18px;
+  color: var(--text);
+  line-height: 1.9;
+  max-width: 700px;
+  margin: 0 auto 20px;
+}
+
+.cert-opp {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.cert-hours {
+  font-weight: 800;
+  color: var(--gold-dark);
+  font-size: 22px;
+}
+
+.cert-footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.cert-sig {
+  text-align: center;
+  min-width: 200px;
+}
+
+.cert-sig-line {
+  width: 180px;
+  border-bottom: 2px solid var(--text);
+  margin: 0 auto 8px;
+  height: 30px;
+}
+
+.cert-sig-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--primary-dark);
+}
+
+.cert-sig-role {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.cert-date {
+  position: absolute;
+  bottom: 50px;
+  right: 80px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ============= FOOTER ============= */
+.app-footer {
+  background: var(--primary-dark);
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.app-footer p {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+
+/* ============= RESPONSIVE ============= */
+@media (max-width: 968px) {
+  .welcome-title { font-size: 56px; }
+  .welcome-subtitle { font-size: 18px; }
+  .intro-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .charts-grid, .charts-grid-2 { grid-template-columns: 1fr; }
+  .nav-tabs { flex-wrap: wrap; }
+  .header-container { flex-direction: column; gap: 15px; }
+  .cert-title { font-size: 40px; }
+  .cert-name { font-size: 30px; }
+}
+
+@media (max-width: 600px) {
+  .welcome-title { font-size: 42px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .welcome-header { flex-direction: column; gap: 15px; }
+  .app-main { padding: 20px 15px; }
+  .modal-info-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ============= PRINT ============= */
+@media print {
+  body * { visibility: hidden; }
+  .certificate, .certificate * { visibility: visible; }
+  .certificate {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+  .cert-actions { display: none !important; }
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- ============= WELCOME SCREEN ============= -->
+<div id="welcome-screen" class="screen active">
+  <div class="welcome-container">
+    <div class="welcome-header">
+      <div class="logo-block">
+        <div class="logo-circle">🌿</div>
+        <div class="logo-text">
+          <h3>ثانوية أم سلمة</h3>
+          <p>إدارة العمل التطوعي</p>
+        </div>
+      </div>
+      <div class="ministry-badge">
+        <div class="icon">🇸🇦</div>
+        <div class="label">وزارة التعليم</div>
+      </div>
+    </div>
+
+    <div class="welcome-hero">
+      <div class="welcome-tag">منصة العمل التطوعي</div>
+      <h1 class="welcome-title">
+        بسمة <span class="gold-accent">عطاء</span>
+      </h1>
+      <p class="welcome-subtitle">
+        منصة متكاملة لتوثيق العمل التطوعي في ثانوية أم سلمة، تجمع جهود طالباتنا ومعلماتنا في فرص تطوعية تثري المجتمع وتغرس قيم العطاء
+      </p>
+      <div class="welcome-divider"></div>
+    </div>
+
+    <div class="intro-grid">
+      <div class="intro-card">
+        <h3><span class="icon">🎯</span> رؤيتنا</h3>
+        <p>تنمية روح التطوع لدى الطالبات والمعلمات وغرس قيم العطاء والمسؤولية المجتمعية، انطلاقاً من رؤية المملكة 2030 في بناء مجتمع حيوي ومتطوع.</p>
+      </div>
+      <div class="intro-card gold-border">
+        <h3><span class="icon">✨</span> رسالتنا</h3>
+        <p>توثيق وأرشفة جهود المتطوعات وتمكينهن من المشاركة الفعّالة في المبادرات والفعاليات المدرسية والمجتمعية، مع تكريم العطاء وإبراز الأثر الإيجابي.</p>
+      </div>
+    </div>
+
+    <div class="welcome-cta">
+      <button class="btn-enter" onclick="enterApp()">
+        <span>الدخول للمنصة</span>
+        <span class="arrow">←</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============= MAIN APP ============= -->
+<div id="main-app" class="screen">
+  <header class="app-header">
+    <div class="header-container">
+      <div class="header-logo" onclick="goToWelcome()">
+        <div class="logo-mini">🌿</div>
+        <div>
+          <h2>بسمة عطاء</h2>
+          <p>منصة العمل التطوعي - ثانوية أم سلمة</p>
+        </div>
+      </div>
+      <nav>
+        <ul class="nav-tabs">
+          <li><button class="nav-tab active" data-page="dashboard">📊 الداش بورد</button></li>
+          <li><button class="nav-tab" data-page="opportunities">💚 الفرص التطوعية</button></li>
+          <li><button class="nav-tab" data-page="search">🔍 البحث</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <div id="dashboard-page" class="page active">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">لوحة التحكم</h1>
+          <p class="page-subtitle">نظرة شاملة على جهود العمل التطوعي للعام 1447هـ</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline" onclick="exportToExcel()">📊 تصدير Excel</button>
+          <button class="btn btn-primary" onclick="exportDashboardPDF()">📄 تصدير PDF</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card green">
+          <div class="kpi-icon">👥</div>
+          <div class="kpi-value" id="kpi-volunteers">0</div>
+          <div class="kpi-label">إجمالي المشاركات التطوعية</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-icon">⏱️</div>
+          <div class="kpi-value" id="kpi-hours">0</div>
+          <div class="kpi-label">إجمالي عدد الساعات</div>
+        </div>
+        <div class="kpi-card purple">
+          <div class="kpi-icon">📋</div>
+          <div class="kpi-value" id="kpi-opportunities">0</div>
+          <div class="kpi-label">عدد الفرص التطوعية</div>
+        </div>
+        <div class="kpi-card coral">
+          <div class="kpi-icon">⭐</div>
+          <div class="kpi-value" id="kpi-unique">0</div>
+          <div class="kpi-label">عدد المتطوعات الفريدات</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3 class="chart-title"><span class="icon">📅</span> توزيع الفرص حسب الشهر</h3>
+          <div class="chart-container"><canvas id="monthlyChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3 class="chart-title"><span class="icon">🏆</span> أكثر المتطوعات نشاطاً</h3>
+          <div class="top-volunteers" id="topVolunteers"></div>
+        </div>
+      </div>
+
+      <div class="charts-grid-2">
+        <div class="chart-card">
+          <h3 class="chart-title"><span class="icon">🎨</span> توزيع المجالات التطوعية</h3>
+          <div class="chart-container"><canvas id="categoryChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3 class="chart-title"><span class="icon">👩‍🎓</span> توزيع المتطوعات</h3>
+          <div class="chart-container"><canvas id="typeChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== OPPORTUNITIES PAGE ===== -->
+    <div id="opportunities-page" class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">الفرص التطوعية</h1>
+          <p class="page-subtitle">جميع المبادرات والفعاليات التطوعية المنفذة</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline" onclick="exportToExcel()">📊 تصدير الكل</button>
+        </div>
+      </div>
+      <div class="opp-grid" id="oppGrid"></div>
+    </div>
+
+    <!-- ===== SEARCH PAGE ===== -->
+    <div id="search-page" class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">البحث عن متطوعة</h1>
+          <p class="page-subtitle">ابحثي بالاسم أو رقم الهوية</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <div class="search-input-wrap">
+          <input type="text" class="search-input" id="searchInput" placeholder="اكتبي اسم المتطوعة أو رقم الهوية...">
+          <span class="search-icon-svg">🔍</span>
+        </div>
+        <div class="search-filters">
+          <button class="filter-pill active" data-filter="all">الكل</button>
+          <button class="filter-pill" data-filter="طالبة">الطالبات</button>
+          <button class="filter-pill" data-filter="معلمة">المعلمات</button>
+        </div>
+      </div>
+
+      <div class="search-results" id="searchResults">
+        <div class="search-empty">
+          <div class="icon">🔍</div>
+          <p>اكتبي للبحث عن متطوعة محددة</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 1447هـ - بسمة عطاء | منصة العمل التطوعي بثانوية أم سلمة</p>
+    <p style="opacity: 0.7; font-size: 12px;">جميع الحقوق محفوظة لإدارة العمل التطوعي</p>
+  </footer>
+</div>
+
+<!-- ============= MODAL: OPPORTUNITY ============= -->
+<div class="modal-overlay" id="oppModal">
+  <div class="modal" id="oppModalContent"></div>
+</div>
+
+<!-- ============= CERTIFICATE OVERLAY ============= -->
+<div id="certificate-overlay">
+  <div class="cert-wrapper">
+    <div class="cert-actions">
+      <button class="btn btn-primary" onclick="printCertificate()">🖨️ طباعة</button>
+      <button class="btn btn-gold" onclick="downloadCertificatePDF()">📥 تحميل PDF</button>
+      <button class="btn btn-outline" onclick="closeCertificate()">✕ إغلاق</button>
+    </div>
+    <div class="certificate" id="certificate"></div>
+  </div>
+</div>
+
+<script>
+const VOLUNTEER_DATA = {"مساعد الموجه": {"meta": {"title": "مساعد الموجه الطلابي", "subtitle": "في التهيئة والاستعداد", "school": "ثانوية أم سلمة", "description": "فرصة تطوعية لمساعدة الموجه الطلابي في برامج التهيئة والاستعداد للطالبات الجدد، تشمل التوجيه والإرشاد وتنظيم الأنشطة التعريفية", "icon": "🎓", "category": "تربوي"}, "month": "نوفمبر", "date_from": "2025-09-14", "date_to": "2025-09-18", "volunteers": [], "total_volunteers": 0, "total_hours": 0, "students": 0, "teachers": 0}, "اليوم الوطني ": {"meta": {"title": "الاحتفاء باليوم الوطني السعودي", "subtitle": "الذكرى 95 لتأسيس المملكة", "school": "ثانوية أم سلمة", "description": "تنظيم فعاليات الاحتفاء باليوم الوطني السعودي وإبراز المنجزات الوطنية وغرس روح الانتماء للوطن", "icon": "🇸🇦", "category": "وطني"}, "month": "سبتمبر", "date_from": "2025-10-21", "date_to": "2025-10-25", "volunteers": [{"name": "جواهر حمود محمد العبدلي", "national_id": "1063872608", "type": "معلمة", "hours": 5, "days": 5}, {"name": "نوال عبد الرقيب مثنى عقلان", "national_id": "1076646346", "type": "معلمة", "hours": 5, "days": 5}, {"name": "شريفة رجب احمد سالم الزهراني", "national_id": "1017686617", "type": "معلمة", "hours": 5, "days": 5}, {"name": "هند ابراهيم ابراهيم هزازي", "national_id": "1003277264", "type": "معلمة", "hours": 5, "days": 5}, {"name": "بدرية مسعود ناصر الشريف", "national_id": "1056438284", "type": "معلمة", "hours": 5, "days": 5}, {"name": "هالة محمد عبد الله الهاشمي الامير", "national_id": "1009303445", "type": "معلمة", "hours": 5, "days": 5}, {"name": "عهود علي حمود خميس", "national_id": "1045469952", "type": "معلمة", "hours": 5, "days": 5}, {"name": "سهى عبد الله علي هندية", "national_id": "1008997254", "type": "معلمة", "hours": 5, "days": 5}, {"name": "عائشة ضيف الله مسفر الغامدي", "national_id": "1044706982", "type": "معلمة", "hours": 5, "days": 5}, {"name": "فاطمة خلف الله عبد الله الياسي", "national_id": "1007654682", "type": "معلمة", "hours": 5, "days": 5}, {"name": "عزة صالح عبدالله الزهراني", "national_id": "1041527563", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ريم عبدالله  نامي الشريف", "national_id": "1068792223", "type": "معلمة", "hours": 5, "days": 5}, {"name": "منى عبد الرحمن عبيد الدعدي", "national_id": "1003731658", "type": "معلمة", "hours": 5, "days": 5}, {"name": "فوزية حسن حاسن الحارثي", "national_id": "1032076588", "type": "معلمة", "hours": 5, "days": 5}, {"name": "أشواق محمد امين عبد الحليم", "national_id": "1014386385", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ريحان علي حسين جفري", "national_id": "1020189153", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ندى جمعان شيراز الزهراني", "national_id": "1045869805", "type": "معلمة", "hours": 5, "days": 5}, {"name": "وتين محمد الزهراني", "national_id": "1146179500", "type": "طالبة", "hours": 5, "days": 5}, {"name": "صبا بنت مهند بن محمد سراج نجار", "national_id": "1146484587", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رفاء احمد سويلم المحمادي", "national_id": "1150968111", "type": "طالبة", "hours": 5, "days": 5}, {"name": "راما بنت سلطان بن محمد الجابري", "national_id": "1141315018", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رفيف بنت رضا بن احمد بن محمد قاري رضا", "national_id": "1141429843", "type": "طالبة", "hours": 5, "days": 5}, {"name": "سارة بنت عيد بن صالح الخزاعي", "national_id": "1151093232", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رؤوم ايمن ادريس فلمبان", "national_id": "1148167180", "type": "طالبة", "hours": 5, "days": 5}, {"name": "يمنى ايمن عيدروس باروم", "national_id": "1149720953", "type": "طالبة", "hours": 5, "days": 5}, {"name": "أرجوان عبدالرحمن عبدالحفيظ تركستاني", "national_id": "1169481866", "type": "طالبة", "hours": 5, "days": 5}, {"name": "جود حسين عبدالله الزهراني", "national_id": "1151408885", "type": "طالبة", "hours": 5, "days": 5}], "total_volunteers": 27, "total_hours": 135, "students": 10, "teachers": 17}, "يوم المعلم": {"meta": {"title": "الاحتفاء باليوم العالمي للمعلم", "subtitle": "تكريماً لرسالة التعليم", "school": "ثانوية أم سلمة", "description": "تنظيم احتفالية تكريمية للمعلمات بمناسبة اليوم العالمي للمعلم، وإبراز دورهن الريادي في بناء الأجيال", "icon": "👩‍🏫", "category": "تربوي"}, "month": "أكتوبر", "date_from": "2025-10-05", "date_to": "2025-10-09", "volunteers": [{"name": "فوزية حسن حاسن الحارثي", "national_id": "1032076588", "type": "معلمة", "hours": 5, "days": 5}, {"name": "حور عماد بن سالم الحسنى", "national_id": "1149382481", "type": "طالبة", "hours": 5, "days": 5}, {"name": "مروة محمود الشنقيطي", "national_id": "1184444733", "type": "طالبة", "hours": 5, "days": 5}, {"name": "امل محمود الشنقيطي", "national_id": "1184444824", "type": "طالبة", "hours": 5, "days": 5}, {"name": "سلاف عصام عبدون باسيف", "national_id": "1142484623", "type": "طالبة", "hours": 5, "days": 5}, {"name": "جوري عبد المعين مصطفى عبدالله", "national_id": "1143124228", "type": "طالبة", "hours": 5, "days": 5}, {"name": "صبا مهند محمد سراج نجار", "national_id": "114648458", "type": "طالبة", "hours": 5, "days": 5}], "total_volunteers": 7, "total_hours": 35, "students": 6, "teachers": 1}, "أسبوع الفضاء": {"meta": {"title": "فرصة أسبوع الفضاء", "subtitle": "استكشاف آفاق الفضاء", "school": "ثانوية أم سلمة", "description": "المشاركة في فعاليات أسبوع الفضاء العالمي، تتضمن ورش عمل وأنشطة علمية تعريفية بعلوم الفضاء", "icon": "🚀", "category": "علمي"}, "month": "", "date_from": "", "date_to": "", "volunteers": [{"name": "فرصة  أسبوع الفضاء", "national_id": "", "type": "طالبة", "hours": 5, "days": 5}, {"name": "شادن عاطف سعيد الصبحي", "national_id": "1145527451", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ريتال خالد بارحمة", "national_id": "1148278870", "type": "طالبة", "hours": 5, "days": 5}, {"name": "غلا علي عبدربه البيشي", "national_id": "1145968119", "type": "طالبة", "hours": 5, "days": 5}, {"name": "هند حبيب الزهراني", "national_id": "1145779168", "type": "طالبة", "hours": 5, "days": 5}, {"name": "أمل محمود الشنقيطي", "national_id": "1184444824", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رغد عبدالهادي الفهمي", "national_id": "1147285967", "type": "طالبة", "hours": 5, "days": 5}], "total_volunteers": 7, "total_hours": 35, "students": 7, "teachers": 0}, "معرض اسبوع الفضااء": {"meta": {"title": "منظم معرض أسبوع الفضاء", "subtitle": "معرض تفاعلي علمي", "school": "ثانوية أم سلمة", "description": "تنظيم وإقامة معرض تفاعلي بمناسبة أسبوع الفضاء يشمل العروض العلمية والنماذج التوضيحية", "icon": "🛸", "category": "ثقافي"}, "month": "أكتوبر", "date_from": "2025-10-19", "date_to": "2025-10-23", "volunteers": [{"name": "هيا فيصل عبدالله المقبل", "national_id": "1154105975", "type": "طالبة", "hours": 5, "days": 5}, {"name": "سارة عيد صالح الخزاعي", "national_id": "1051093232", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رفيف عدنان بن سالم الحازمي", "national_id": "1145604466", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رغد خالد بن حسن زهدى", "national_id": "1151593017", "type": "طالبة", "hours": 5, "days": 5}, {"name": "نجاح علي مشبب الاسمري", "national_id": "1048999435", "type": "معلمة", "hours": 5, "days": 5}, {"name": "رواء عادل عبدالله برناوي", "national_id": "1146105463", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رنيم عدنان بن خضر السعيدي", "national_id": "1144846381", "type": "طالبة", "hours": 5, "days": 5}, {"name": "وتين سلطان سعيد الزهراني", "national_id": "1144620620", "type": "طالبة", "hours": 5, "days": 5}, {"name": "راما سلطان بن محمد الجابرى", "national_id": "1141315018", "type": "طالبة", "hours": 5, "days": 5}, {"name": "تالين احمد عبدالرحمن العمودي", "national_id": "1146669831", "type": "طالبة", "hours": 5, "days": 5}, {"name": "نور عدنان بن محمد شفي", "national_id": "1149416016", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ميار احمد ابن صادق الجاوي", "national_id": "1141573681", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ليال ياسين الهام شهاب الدين خليفة", "national_id": "2284515000", "type": "طالبة", "hours": 5, "days": 5}, {"name": "لارا عمار ابن سالم طيبه", "national_id": "1150933990", "type": "طالبة", "hours": 5, "days": 5}, {"name": "جمانه محمد عبدالله باجعيفر", "national_id": "1150046470", "type": "طالبة", "hours": 5, "days": 5}, {"name": "حور عماد بن سالم الحسنى", "national_id": "1149382481", "type": "طالبة", "hours": 5, "days": 5}, {"name": "فوزيه حسن حاسن الحارثي", "national_id": "1032076588", "type": "معلمة", "hours": 5, "days": 5}, {"name": "سلاف عصام عبدون باسيف", "national_id": "1142484623", "type": "طالبة", "hours": 5, "days": 5}, {"name": "تاله عبدالعزيز نوار العصيمي", "national_id": "1141664498", "type": "طالبة", "hours": 5, "days": 5}, {"name": "حنان اسامه بن يونس خوجه", "national_id": "1143207148", "type": "طالبة", "hours": 5, "days": 5}, {"name": "لبنى بندر بن منير العتيبي", "national_id": "1142939584", "type": "طالبة", "hours": 5, "days": 5}, {"name": "غلا مصلح سالم بن لسود", "national_id": "2255226314", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ود وليد بن علي الانصاري", "national_id": "1144968300", "type": "طالبة", "hours": 5, "days": 5}, {"name": "جوري عبدالمعين مصطفى عبدالله", "national_id": "1143124228", "type": "طالبة", "hours": 5, "days": 5}, {"name": "سيما خالد شعبان الحبشي", "national_id": "1142488350", "type": "طالبة", "hours": 5, "days": 5}, {"name": "حنان ايهاب محمد المغربي", "national_id": "1147133563", "type": "طالبة", "hours": 5, "days": 5}, {"name": "سدرة عبدالله يحي عبادل", "national_id": "1146503998", "type": "طالبة", "hours": 5, "days": 5}, {"name": "صبا مهند محمد سراج نجار", "national_id": "1146484587", "type": "طالبة", "hours": 5, "days": 5}, {"name": "هند ابراهيم ابراهيم هزازي", "national_id": "1003277264", "type": "معلمة", "hours": 5, "days": 5}], "total_volunteers": 29, "total_hours": 145, "students": 26, "teachers": 3}, "الجدات": {"meta": {"title": "منظم برنامج ترفيهي", "subtitle": "بثانوية موهوبات بمكة", "school": "ثانوية موهوبات بمكة", "description": "تنظيم برنامج ترفيهي وتثقيفي للجدات في ثانوية موهوبات بمكة، يهدف لتعزيز الروابط بين الأجيال", "icon": "👵", "category": "اجتماعي"}, "month": "أكتوبر", "date_from": "2025-10-19", "date_to": "2025-10-23", "volunteers": [{"name": "هيا فيصل عبدالله المقبل", "national_id": "1154105975", "type": "طالبة", "hours": 5, "days": 5}, {"name": "لين محمد بن عبدالمحسن الفعر", "national_id": "1148251059", "type": "طالبة", "hours": 5, "days": 5}, {"name": "عهود علي حمود خميس", "national_id": "1045469952", "type": "معلمة", "hours": 5, "days": 5}, {"name": "شذى عبدالمحسن سعيد المالكي", "national_id": "1150706271", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ريحان على بن حسين جفرى", "national_id": "1020189153", "type": "معلمة", "hours": 5, "days": 5}, {"name": "تالين احمد عبدالرحمن العمودي", "national_id": "1146669831", "type": "طالبة", "hours": 5, "days": 5}, {"name": "شريفه رجب احمد الزهراني", "national_id": "1017686617", "type": "معلمة", "hours": 5, "days": 5}, {"name": "آسيا سامى بن غزالي فلمبان", "national_id": "1145321970", "type": "طالبة", "hours": 5, "days": 5}, {"name": "يمنى ايمن عيدروس باروم", "national_id": "1149720953", "type": "طالبة", "hours": 5, "days": 5}, {"name": "جوري محمد بن علي المدنى", "national_id": "1152675920", "type": "طالبة", "hours": 5, "days": 5}, {"name": "الين ايمن بن محمد الياسى", "national_id": "1150079620", "type": "طالبة", "hours": 5, "days": 5}, {"name": "اشواق محمدامين بن عبدالحليم عبدالحليم", "national_id": "1014386385", "type": "معلمة", "hours": 5, "days": 5}, {"name": "هند ابراهيم ابراهيم هزازي", "national_id": "1003277264", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ليال ياسين الهام شهاب الدين خليفة", "national_id": "2284515000", "type": "طالبة", "hours": 5, "days": 5}, {"name": "تسنيم حبيب بن حنش الزهراني", "national_id": "1151532247", "type": "طالبة", "hours": 5, "days": 5}, {"name": "وريف فهد بن حسن الثبيتى", "national_id": "1152922553", "type": "طالبة", "hours": 5, "days": 5}, {"name": "شادن عطيان بن منير القارحي", "national_id": "1150584272", "type": "طالبة", "hours": 5, "days": 5}, {"name": "آية راجى بن محمد دعدع", "national_id": "1151185376", "type": "طالبة", "hours": 5, "days": 5}, {"name": "لتين خالد بن عبدالله القثامى", "national_id": "1152651707", "type": "طالبة", "hours": 5, "days": 5}, {"name": "تولين محمد سعيد عسيري", "national_id": "1155161316", "type": "طالبة", "hours": 5, "days": 5}, {"name": "نرسيان نبيل بن حامد الصحفى", "national_id": "1153655680", "type": "طالبة", "hours": 5, "days": 5}], "total_volunteers": 21, "total_hours": 105, "students": 16, "teachers": 5}, "سرطان الثدي": {"meta": {"title": "منظم معرض التوعية بسرطان الثدي", "subtitle": "حملة الكشف المبكر", "school": "ثانوية أم سلمة", "description": "تنظيم معرض توعوي عن سرطان الثدي وأهمية الكشف المبكر، يتضمن نشرات توعوية ولقاءات تثقيفية", "icon": "🎗️", "category": "صحي"}, "month": "أكتوبر", "date_from": "2025-10-26", "date_to": "2025-10-30", "volunteers": [{"name": "ريتال عبدالله بكر شيخ", "national_id": "1143449690", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رتال خالد بن محمدجميل خياط", "national_id": "1155834276", "type": "طالبة", "hours": 5, "days": 5}, {"name": "لانا محمد سالم الصاعدي", "national_id": "1163766171", "type": "طالبة", "hours": 5, "days": 5}, {"name": "غلا على عبدربه البيشى", "national_id": "1145968119", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رغد عبدالهادي ضيف الله الفهمي", "national_id": "1147285967", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رقية عبدالقادر بن عبدالرحمن فطاني", "national_id": "1143618823", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رنيم عدنان بن خضر السعيدي", "national_id": "1144846381", "type": "طالبة", "hours": 5, "days": 5}, {"name": "تاله عبدالعزيز نوار العصيمي", "national_id": "1141664498", "type": "طالبة", "hours": 5, "days": 5}, {"name": "سدرة عبدالله يحي عبادل", "national_id": "1146503998", "type": "طالبة", "hours": 5, "days": 5}, {"name": "اروان عبدالله بن محمد غفوري", "national_id": "1162828584", "type": "طالبة", "hours": 5, "days": 5}, {"name": "وريف فهد بن حسن الثبيتى", "national_id": "1152922553", "type": "طالبة", "hours": 5, "days": 5}, {"name": "مريم عبد الرحمن عبدالعزيز بخش", "national_id": "", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ميار عبدالاله عبدالواحد بخاري", "national_id": "1147552135", "type": "طالبة", "hours": 5, "days": 5}, {"name": "شادن عاطف بن سعيد الصبحى", "national_id": "1145527451", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ساره احمد بن حبيب خياط", "national_id": "1149588335", "type": "طالبة", "hours": 5, "days": 5}, {"name": "غدي ياسر عبدالرحمن العامودي", "national_id": "1145545438", "type": "طالبة", "hours": 5, "days": 5}, {"name": "حنان اسامه بن يونس خوجه", "national_id": "1143207148", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ريتال خالد بن على بارحمه", "national_id": "1148278870", "type": "طالبة", "hours": 5, "days": 5}, {"name": "نوال عبدالرقيب مثنى عقلان", "national_id": "1076646346", "type": "معلمة", "hours": 5, "days": 5}], "total_volunteers": 19, "total_hours": 95, "students": 18, "teachers": 1}, "مسؤول نظافة الصف": {"meta": {"title": "منظم مسؤول نظافة الصف", "subtitle": "بيئة دراسية نظيفة", "school": "ثانوية أم سلمة", "description": "تنظيم وتنسيق مسؤوليات نظافة الفصول الدراسية وتعزيز ثقافة المحافظة على البيئة المدرسية", "icon": "🧹", "category": "بيئي"}, "month": "أكتوبر", "date_from": "2025-10-26", "date_to": "2025-10-30", "volunteers": [{"name": "منظم مسؤول نظافة الصف", "national_id": "", "type": "طالبة", "hours": 5, "days": 5}, {"name": "سلاف عصام عبدون باسيف", "national_id": "1142484623", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رنيم عدنان بن خضر السعيدي", "national_id": "1144846381", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ريتال عبدالله بكر شيخ", "national_id": "1143449690", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رتال خالد بن محمدجميل خياط", "national_id": "1155834276", "type": "طالبة", "hours": 5, "days": 5}, {"name": "تاله عبدالعزيز نوار العصيمي", "national_id": "1141664498", "type": "طالبة", "hours": 5, "days": 5}, {"name": "اروان عبدالله بن محمد غفوري", "national_id": "1162828584", "type": "طالبة", "hours": 5, "days": 5}, {"name": "نوال عبدالرقيب مثنى عقلان", "national_id": "1076646346", "type": "معلمة", "hours": 5, "days": 5}], "total_volunteers": 8, "total_hours": 40, "students": 7, "teachers": 1}, "تنظيم المختبر ": {"meta": {"title": "منظم المختبر المدرسي", "subtitle": "تنظيم وترتيب المختبر", "school": "ثانوية أم سلمة", "description": "فرصة لتنظيم وترتيب المختبر المدرسي والأدوات العلمية وضمان جاهزيتها للأنشطة التجريبية", "icon": "🔬", "category": "علمي"}, "month": "نوفمبر", "date_from": "2025-11-16", "date_to": "2025-11-20", "volunteers": [{"name": "فاطمه خلف الله عبدالله الياسى", "national_id": "1007654682", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ميار وسام علي الودعاني", "national_id": "1151272174", "type": "طالبة", "hours": 5, "days": 5}, {"name": "جمانه محمد عبدالله باجعيفر", "national_id": "1150046470", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رانسي محمد بن مسفر المالكي", "national_id": "1150913919", "type": "طالبة", "hours": 5, "days": 5}, {"name": "جود خلف بن فهد الدوسري", "national_id": "1152369169", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رفاء احمد سويلم المحمادي", "national_id": "1150968111", "type": "طالبة", "hours": 5, "days": 5}, {"name": "جوري محمد بن علي المدنى", "national_id": "1152675920", "type": "طالبة", "hours": 5, "days": 5}], "total_volunteers": 7, "total_hours": 35, "students": 6, "teachers": 1}, "الاحتفاء بعيد الفطر ": {"meta": {"title": "منظم الاحتفاء بعيد الفطر المبارك", "subtitle": "٢٩ مارس - ٢ إبريل", "school": "ثانوية أم سلمة", "description": "تنظيم احتفالية بمناسبة عيد الفطر المبارك للطالبات والمعلمات، وإحياء الموروث الثقافي للعيد", "icon": "🌙", "category": "اجتماعي"}, "month": "", "date_from": "", "date_to": "", "volunteers": [{"name": "٢٩مارس - ٢إبريل", "national_id": "", "type": "طالبة", "hours": 5, "days": 5}, {"name": "عدد الساعات ٥.   - عدد المتطوعين ٢٩", "national_id": "", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ساره سعيد بن حسين السريعي", "national_id": "1072158163", "type": "معلمة", "hours": 5, "days": 5}, {"name": "هند ابراهيم ابراهيم هزازي", "national_id": "1003277264", "type": "معلمة", "hours": 5, "days": 5}, {"name": "هاله محمد عبدالله الهاشمي الامير", "national_id": "1009303445", "type": "معلمة", "hours": 5, "days": 5}, {"name": "صالحه علي ابن عبدالله الزهراني", "national_id": "1047712870", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ريحان على بن حسين جفرى", "national_id": "1020189153", "type": "معلمة", "hours": 5, "days": 5}, {"name": "نوال عبدالرقيب مثنى عقلان", "national_id": "1076646346", "type": "معلمة", "hours": 5, "days": 5}, {"name": "فاطمه سعد مانع الشمراني", "national_id": "1054044423", "type": "معلمة", "hours": 5, "days": 5}, {"name": "بدريه مسعود بن ناصر العبدلى الشريف", "national_id": "1056438284", "type": "معلمة", "hours": 5, "days": 5}, {"name": "حبيبه احمد عطاء قاضى", "national_id": "102012964", "type": "معلمة", "hours": 5, "days": 5}, {"name": "حلا ثامر عواض الهذلي", "national_id": "115309548", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رباب يوسف بن رملي فلمبان", "national_id": "1054878663", "type": "معلمة", "hours": 5, "days": 5}, {"name": "زينب احمد ابراهيم الفقيه", "national_id": "1054260375", "type": "معلمة", "hours": 5, "days": 5}, {"name": "رحمه شريم عيضه الثقفي", "national_id": "1028934709", "type": "معلمة", "hours": 5, "days": 5}, {"name": "نوف عايد بن مريع الحربي", "national_id": "1015074782", "type": "معلمة", "hours": 5, "days": 5}, {"name": "كادي علي ابن محمد الشريف", "national_id": "1156324400", "type": "طالبة", "hours": 5, "days": 5}, {"name": "سعاد سعيد مفرع الهذلي", "national_id": "1031776303", "type": "معلمة", "hours": 5, "days": 5}, {"name": "انعام حسن محمدعلي خليفه", "national_id": "1007904293", "type": "معلمة", "hours": 5, "days": 5}, {"name": "صباح حسن سعد الزهراني", "national_id": "1041293695", "type": "معلمة", "hours": 5, "days": 5}, {"name": "سهي عبدالله بن علي هنديه", "national_id": "1008997254", "type": "معلمة", "hours": 5, "days": 5}, {"name": "نها نبيل حسن درار", "national_id": "", "type": "طالبة", "hours": 5, "days": 5}], "total_volunteers": 22, "total_hours": 110, "students": 5, "teachers": 17}, "ساعة أثر ": {"meta": {"title": "فرصة ساعة أثر", "subtitle": "تطوع له أثر دائم", "school": "ثانوية أم سلمة", "description": "برنامج تطوعي يهدف إلى ترك أثر إيجابي ومستدام في المجتمع المدرسي من خلال أنشطة متنوعة", "icon": "⏰", "category": "اجتماعي"}, "month": "نوفمبر", "date_from": "2025-11-16", "date_to": "2025-11-20", "volunteers": [{"name": "شريفه رجب احمد الزهراني", "national_id": "1017686617", "type": "معلمة", "hours": 5, "days": 5}, {"name": "هند ابراهيم ابراهيم هزازي", "national_id": "1003277264", "type": "معلمة", "hours": 5, "days": 5}, {"name": "عهود علي حمود خميس", "national_id": "1045469952", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ريحان على بن حسين جفرى", "national_id": "1020189153", "type": "معلمة", "hours": 5, "days": 5}, {"name": "وريف فهد بن حسن الثبيتى", "national_id": "1152922553", "type": "طالبة", "hours": 5, "days": 5}, {"name": "الين اسحاق محمد طيب", "national_id": "1151944483", "type": "طالبة", "hours": 5, "days": 5}, {"name": "لتين خالد بن عبدالله القثامى", "national_id": "1152651707", "type": "طالبة", "hours": 5, "days": 5}, {"name": "سلاف عصام عبدون باسيف", "national_id": "1142484623", "type": "طالبة", "hours": 5, "days": 5}, {"name": "يمنى ايمن عيدروس باروم", "national_id": "1149720953", "type": "طالبة", "hours": 5, "days": 5}, {"name": "ليال ياسين الهام شهاب الدين خليفة", "national_id": "2284515000", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رتال بندر بن عايض الحارثي", "national_id": "1150985685", "type": "طالبة", "hours": 5, "days": 5}, {"name": "شذى عبدالمحسن سعيد المالكي", "national_id": "1150706271", "type": "طالبة", "hours": 5, "days": 5}], "total_volunteers": 12, "total_hours": 60, "students": 8, "teachers": 4}, "ورقة1": {"meta": {"title": "اليوم السعودي للمسؤولية المجتمعية", "subtitle": "١٤٤٧/١١/٦هـ", "school": "ثانوية أم سلمة", "description": "المشاركات في تفعيل اليوم السعودي للمسؤولية المجتمعية، ترسيخاً لثقافة المسؤولية المجتمعية", "icon": "🤝", "category": "اجتماعي"}, "month": "", "date_from": "", "date_to": "", "volunteers": [{"name": "جواهر حمود محمد العبدلي", "national_id": "1063872608", "type": "معلمة", "hours": 5, "days": 5}, {"name": "صباح عبد اللة محمد الشهري", "national_id": "1021909088", "type": "معلمة", "hours": 5, "days": 5}, {"name": "سعاد سعيد مفرع الهذلي", "national_id": "1031776303", "type": "معلمة", "hours": 5, "days": 5}, {"name": "صباح حسن سعد الزهراني", "national_id": "1041293695", "type": "معلمة", "hours": 5, "days": 5}, {"name": "فاطمة سعد مانع الشمراني", "national_id": "1054044423", "type": "معلمة", "hours": 5, "days": 5}, {"name": "شيخة سعد منصور العبنق", "national_id": "1019664224", "type": "معلمة", "hours": 5, "days": 5}, {"name": "زينب أحمد إبراهيم الفقيه", "national_id": "1054260375", "type": "معلمة", "hours": 5, "days": 5}, {"name": "صالحة علي عبد الله الزهراني", "national_id": "1047712870", "type": "معلمة", "hours": 5, "days": 5}, {"name": "رحمة شريم عيضه الثقفي", "national_id": "1028934709", "type": "معلمة", "hours": 5, "days": 5}, {"name": "نوال عبد الرقيب مثنى عقلان", "national_id": "1076646346", "type": "معلمة", "hours": 5, "days": 5}, {"name": "هدى عواض خلف القثامي", "national_id": "1008949206", "type": "معلمة", "hours": 5, "days": 5}, {"name": "خيرية سالم احمد الغامدي", "national_id": "1043289303", "type": "معلمة", "hours": 5, "days": 5}, {"name": "شريفة رجب احمد سالم الزهراني", "national_id": "1017686617", "type": "معلمة", "hours": 5, "days": 5}, {"name": "هند ابراهيم ابراهيم هزازي", "national_id": "1003277264", "type": "معلمة", "hours": 5, "days": 5}, {"name": "منى عبد الرحمن عبيد الدعدي", "national_id": "1003731658", "type": "معلمة", "hours": 5, "days": 5}, {"name": "جواهر محمد حميد العتيبي", "national_id": "1071727703", "type": "معلمة", "hours": 5, "days": 5}, {"name": "مسفرة إبراهيم محمد المتعاني", "national_id": "1020324248", "type": "معلمة", "hours": 5, "days": 5}, {"name": "نجلاء احمد ادريس العبادي", "national_id": "1008974444", "type": "معلمة", "hours": 5, "days": 5}, {"name": "بدرية مسعود ناصر الشريف", "national_id": "1056438284", "type": "معلمة", "hours": 5, "days": 5}, {"name": "هالة محمد عبد الله الهاشمي الامير", "national_id": "1009303445", "type": "معلمة", "hours": 5, "days": 5}, {"name": "عهود علي حمود خميس", "national_id": "1045469952", "type": "معلمة", "hours": 5, "days": 5}, {"name": "سهى عبد الله علي هندية", "national_id": "1008997254", "type": "معلمة", "hours": 5, "days": 5}, {"name": "نوف عايد مريع الرويثي الحربي", "national_id": "1015074782", "type": "معلمة", "hours": 5, "days": 5}, {"name": "عائشة ضيف الله مسفر الغامدي", "national_id": "1044706982", "type": "معلمة", "hours": 5, "days": 5}, {"name": "فاطمة خلف الله عبد الله الياسي", "national_id": "1007654682", "type": "معلمة", "hours": 5, "days": 5}, {"name": "عزة صالح عبدالله الزهراني", "national_id": "1041527563", "type": "معلمة", "hours": 5, "days": 5}, {"name": "نجاح علي مشبب الأسمري", "national_id": "1048999435", "type": "معلمة", "hours": 5, "days": 5}, {"name": "نورة خضر مطلق العصيمي", "national_id": "1043502143", "type": "معلمة", "hours": 5, "days": 5}, {"name": "مزنة بريك مبارك المحلبدي", "national_id": "1042033546", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ريم عبدالله  نامي الشريف", "national_id": "1068792223", "type": "معلمة", "hours": 5, "days": 5}, {"name": "عبير احمد محمد الثقفي", "national_id": "1037707427", "type": "معلمة", "hours": 5, "days": 5}, {"name": "فوزية حسن حاسن الحارثي", "national_id": "1032076588", "type": "معلمة", "hours": 5, "days": 5}, {"name": "أشواق محمد امين عبد الحليم", "national_id": "1014386385", "type": "معلمة", "hours": 5, "days": 5}, {"name": "وفاء بكر ابو بكر فلاتة", "national_id": "1002329777", "type": "معلمة", "hours": 5, "days": 5}, {"name": "خولة عبد العزيز علي مطير", "national_id": "1015614413", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ريحان علي حسين جفري", "national_id": "1020189153", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ندى جمعان شيراز الزهراني", "national_id": "1045869805", "type": "معلمة", "hours": 5, "days": 5}, {"name": "رباب يوسف رملي فلمبان", "national_id": "1054878663", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ألاء خالد سراج بدوي", "national_id": "1007914664", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ساره سعيد حسين السريعي", "national_id": "1072158163", "type": "معلمة", "hours": 5, "days": 5}, {"name": "ليال ياسين الهام خليفة", "national_id": "2284515000", "type": "طالبة", "hours": 5, "days": 5}, {"name": "تسنيم حبيب حنش الكناني", "national_id": "1151532247", "type": "طالبة", "hours": 5, "days": 5}, {"name": "وريف فهد حسن الثبيتي", "national_id": "1152922553", "type": "طالبة", "hours": 5, "days": 5}, {"name": "الين ايمن محمد الياسي", "national_id": "1150079620", "type": "طالبة", "hours": 5, "days": 5}, {"name": "كادي علي محمد الشريف", "national_id": "1156324400", "type": "طالبة", "hours": 5, "days": 5}, {"name": "نرسيان نبيل بن حامد الصحفي", "national_id": "1153655780", "type": "طالبة", "hours": 5, "days": 5}, {"name": "آيه راجي محمد دعدع", "national_id": "1151185376", "type": "طالبة", "hours": 5, "days": 5}, {"name": "تولين محمد سعيد عسيري", "national_id": "1155161316", "type": "طالبة", "hours": 5, "days": 5}, {"name": "رسيل ايمن عمر بالخير", "national_id": "1154481426", "type": "طالبة", "hours": 5, "days": 5}, {"name": "لتين خالد عبدالله القثامي", "national_id": "1152651707", "type": "طالبة", "hours": 5, "days": 5}, {"name": "شادن عطيان منير القارحي", "national_id": "1150584272", "type": "طالبة", "hours": 5, "days": 5}, {"name": "الين إسحاق محمد طيب", "national_id": "1151944483", "type": "طالبة", "hours": 5, "days": 5}], "total_volunteers": 52, "total_hours": 260, "students": 12, "teachers": 40}};
+</script>
+
+<script>
+function maskID(id) {
+  if (!id || id.length < 6) return id || '------';
+  return id.substring(0, 4) + '****' + id.substring(id.length - 2);
+}
+
+function arabicNum(n) {
+  const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return String(n).replace(/[0-9]/g, d => map[d]);
+}
+
+function enterApp() {
+  document.getElementById('welcome-screen').classList.remove('active');
+  document.getElementById('main-app').classList.add('active');
+  window.scrollTo(0, 0);
+  initDashboard();
+}
+
+function goToWelcome() {
+  document.getElementById('main-app').classList.remove('active');
+  document.getElementById('welcome-screen').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const pageId = tab.dataset.page + '-page';
+    document.getElementById(pageId).classList.add('active');
+    if (tab.dataset.page === 'opportunities') renderOpportunities();
+    if (tab.dataset.page === 'dashboard') initDashboard();
+  });
+});
+
+function getAllVolunteers() {
+  const all = [];
+  Object.entries(VOLUNTEER_DATA).forEach(([key, opp]) => {
+    opp.volunteers.forEach(v => {
+      all.push({ ...v, opportunity: opp.meta.title, oppKey: key, icon: opp.meta.icon, category: opp.meta.category, month: opp.month, school: opp.meta.school });
+    });
+  });
+  return all;
+}
+
+function getStats() {
+  const all = getAllVolunteers();
+  const uniqueNames = new Set(all.map(v => v.name));
+  const totalHours = all.reduce((sum, v) => sum + (v.hours || 5), 0);
+  return {
+    totalParticipations: all.length,
+    uniqueVolunteers: uniqueNames.size,
+    totalHours,
+    totalOpportunities: Object.keys(VOLUNTEER_DATA).length,
+    students: all.filter(v => v.type === 'طالبة').length,
+    teachers: all.filter(v => v.type === 'معلمة').length
+  };
+}
+
+function animateCount(el, target) {
+  const duration = 1500;
+  const start = performance.now();
+  function update(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target).toLocaleString('ar-SA');
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+let chartInstances = {};
+
+function initDashboard() {
+  const stats = getStats();
+  animateCount(document.getElementById('kpi-volunteers'), stats.totalParticipations);
+  animateCount(document.getElementById('kpi-hours'), stats.totalHours);
+  animateCount(document.getElementById('kpi-opportunities'), stats.totalOpportunities);
+  animateCount(document.getElementById('kpi-unique'), stats.uniqueVolunteers);
+  renderMonthlyChart();
+  renderCategoryChart();
+  renderTypeChart();
+  renderTopVolunteers();
+}
+
+function renderMonthlyChart() {
+  const monthOrder = ['سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر', 'يناير', 'فبراير', 'مارس', 'إبريل', 'مايو', 'غير محدد'];
+  const monthData = {};
+  Object.values(VOLUNTEER_DATA).forEach(opp => {
+    const m = opp.month || 'غير محدد';
+    if (!monthData[m]) monthData[m] = { volunteers: 0, hours: 0 };
+    monthData[m].volunteers += opp.total_volunteers;
+    monthData[m].hours += opp.total_hours;
+  });
+  const labels = monthOrder.filter(m => monthData[m]);
+  const volunteers = labels.map(m => monthData[m].volunteers);
+  const hours = labels.map(m => monthData[m].hours);
+  const ctx = document.getElementById('monthlyChart').getContext('2d');
+  if (chartInstances.monthly) chartInstances.monthly.destroy();
+  chartInstances.monthly = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { label: 'عدد المتطوعات', data: volunteers, backgroundColor: 'rgba(0, 108, 53, 0.85)', borderRadius: 8, borderSkipped: false },
+        { label: 'عدد الساعات', data: hours, backgroundColor: 'rgba(201, 169, 97, 0.85)', borderRadius: 8, borderSkipped: false }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { font: { family: 'Tajawal', size: 13, weight: '600' } } },
+        tooltip: { rtl: true, titleFont: { family: 'Tajawal' }, bodyFont: { family: 'Tajawal' } }
+      },
+      scales: {
+        y: { beginAtZero: true, ticks: { font: { family: 'Tajawal' } }, grid: { color: 'rgba(0,0,0,0.05)' } },
+        x: { ticks: { font: { family: 'Tajawal', size: 12, weight: '600' } }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+function renderCategoryChart() {
+  const cats = {};
+  Object.values(VOLUNTEER_DATA).forEach(opp => {
+    const c = opp.meta.category;
+    if (!cats[c]) cats[c] = 0;
+    cats[c] += opp.total_volunteers;
+  });
+  const labels = Object.keys(cats);
+  const values = Object.values(cats);
+  const colors = ['#006C35', '#C9A961', '#6B46C1', '#E53E5E', '#0EA5E9', '#F59E0B', '#10B981'];
+  const ctx = document.getElementById('categoryChart').getContext('2d');
+  if (chartInstances.category) chartInstances.category.destroy();
+  chartInstances.category = new Chart(ctx, {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 3, borderColor: '#fff' }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'right', labels: { font: { family: 'Tajawal', size: 13, weight: '600' }, padding: 15, usePointStyle: true } },
+        tooltip: { rtl: true, titleFont: { family: 'Tajawal' }, bodyFont: { family: 'Tajawal' } }
+      }
+    }
+  });
+}
+
+function renderTypeChart() {
+  const stats = getStats();
+  const ctx = document.getElementById('typeChart').getContext('2d');
+  if (chartInstances.type) chartInstances.type.destroy();
+  chartInstances.type = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['طالبات', 'معلمات'],
+      datasets: [{ data: [stats.students, stats.teachers], backgroundColor: ['#006C35', '#C9A961'], borderWidth: 3, borderColor: '#fff' }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '65%',
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Tajawal', size: 14, weight: '700' }, padding: 18, usePointStyle: true } },
+        tooltip: { rtl: true, titleFont: { family: 'Tajawal' }, bodyFont: { family: 'Tajawal' } }
+      }
+    }
+  });
+}
+
+function renderTopVolunteers() {
+  const all = getAllVolunteers();
+  const counts = {};
+  all.forEach(v => {
+    if (!counts[v.name]) counts[v.name] = { count: 0, type: v.type };
+    counts[v.name].count++;
+  });
+  const sorted = Object.entries(counts).sort((a, b) => b[1].count - a[1].count).slice(0, 10);
+  const max = sorted[0][1].count;
+  const container = document.getElementById('topVolunteers');
+  container.innerHTML = sorted.map(([name, data], i) => {
+    let cls = 'normal';
+    if (i === 0) cls = 'gold';
+    else if (i === 1) cls = 'silver';
+    else if (i === 2) cls = 'bronze';
+    const pct = (data.count / max) * 100;
+    return `<div class="volunteer-rank">
+      <div class="rank-number ${cls}">${i+1}</div>
+      <div class="rank-info">
+        <div class="rank-name">${name}</div>
+        <div class="rank-count">${data.count} مشاركة • ${data.type}</div>
+      </div>
+      <div class="rank-bar"><div class="rank-bar-fill" style="width: ${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderOpportunities() {
+  const grid = document.getElementById('oppGrid');
+  grid.innerHTML = Object.entries(VOLUNTEER_DATA).map(([key, opp]) => `
+    <div class="opp-card" onclick="showOpportunity('${key}')">
+      <div class="opp-card-header">
+        <div class="opp-icon">${opp.meta.icon}</div>
+        <div class="opp-card-title">${opp.meta.title}</div>
+        <div class="opp-card-subtitle">${opp.meta.subtitle}</div>
+      </div>
+      <div class="opp-card-body">
+        <div class="opp-meta">
+          <span class="meta-tag gold">${opp.meta.category}</span>
+          ${opp.month ? `<span class="meta-tag">${opp.month}</span>` : ''}
+          <span class="meta-tag">${opp.meta.school}</span>
+        </div>
+        <p class="opp-desc">${opp.meta.description}</p>
+        <div class="opp-stats">
+          <div class="opp-stat"><div class="opp-stat-value">${opp.total_volunteers}</div><div class="opp-stat-label">متطوعة</div></div>
+          <div class="opp-stat"><div class="opp-stat-value">${opp.total_hours}</div><div class="opp-stat-label">ساعة</div></div>
+          <div class="opp-stat"><div class="opp-stat-value">${opp.students}</div><div class="opp-stat-label">طالبة</div></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showOpportunity(key) {
+  const opp = VOLUNTEER_DATA[key];
+  const modal = document.getElementById('oppModalContent');
+  modal.innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-icon">${opp.meta.icon}</div>
+      <div class="modal-title">${opp.meta.title}</div>
+      <div class="modal-subtitle">${opp.meta.subtitle}</div>
+    </div>
+    <div class="modal-body">
+      <p style="color: var(--text-light); font-size: 16px; line-height: 1.8; margin-bottom: 24px;">${opp.meta.description}</p>
+      <div class="modal-info-grid">
+        <div class="info-block"><div class="info-label">المدرسة</div><div class="info-value" style="font-size: 15px;">${opp.meta.school}</div></div>
+        <div class="info-block gold"><div class="info-label">المجال</div><div class="info-value" style="font-size: 15px;">${opp.meta.category}</div></div>
+        <div class="info-block"><div class="info-label">الشهر</div><div class="info-value" style="font-size: 15px;">${opp.month || 'غير محدد'}</div></div>
+        <div class="info-block gold"><div class="info-label">التاريخ</div><div class="info-value" style="font-size: 13px;">${opp.date_from || '—'}<br>إلى ${opp.date_to || '—'}</div></div>
+      </div>
+      <div class="modal-info-grid" style="margin-top: 16px;">
+        <div class="info-block"><div class="info-label">إجمالي المتطوعات</div><div class="info-value">${opp.total_volunteers}</div></div>
+        <div class="info-block gold"><div class="info-label">إجمالي الساعات</div><div class="info-value">${opp.total_hours}</div></div>
+        <div class="info-block"><div class="info-label">الطالبات</div><div class="info-value">${opp.students}</div></div>
+        <div class="info-block gold"><div class="info-label">المعلمات</div><div class="info-value">${opp.teachers}</div></div>
+      </div>
+      <h3 class="modal-section-title"><span>👥</span> قائمة المتطوعات</h3>
+      <table class="volunteers-table">
+        <thead><tr><th style="width:50px;">#</th><th>الاسم</th><th>رقم الهوية</th><th>النوع</th><th>الساعات</th><th>الشهادة</th></tr></thead>
+        <tbody>
+          ${opp.volunteers.map((v, i) => `
+            <tr>
+              <td>${i+1}</td>
+              <td><strong>${v.name}</strong></td>
+              <td style="font-family:monospace;direction:ltr;text-align:right;">${maskID(v.national_id)}</td>
+              <td><span class="type-badge ${v.type === 'طالبة' ? 'student' : 'teacher'}">${v.type}</span></td>
+              <td>${v.hours}</td>
+              <td><button class="cert-btn" onclick="showCertificate('${v.name.replace(/'/g, "\\'")}', '${key}', ${v.hours})">شهادة</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  document.getElementById('oppModal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('oppModal').classList.remove('active');
+}
+
+document.getElementById('oppModal').addEventListener('click', (e) => {
+  if (e.target.id === 'oppModal') closeModal();
+});
+
+let searchFilter = 'all';
+
+document.querySelectorAll('.filter-pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    searchFilter = p.dataset.filter;
+    performSearch();
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', performSearch);
+
+function performSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const results = document.getElementById('searchResults');
+  if (!q) {
+    results.innerHTML = `<div class="search-empty"><div class="icon">🔍</div><p>اكتبي للبحث عن متطوعة محددة</p></div>`;
+    return;
+  }
+  const all = getAllVolunteers();
+  let matches = all.filter(v => {
+    const matchQ = v.name.toLowerCase().includes(q) || (v.national_id && v.national_id.includes(q));
+    const matchF = searchFilter === 'all' || v.type === searchFilter;
+    return matchQ && matchF;
+  });
+  const grouped = {};
+  matches.forEach(m => {
+    if (!grouped[m.name]) grouped[m.name] = { type: m.type, national_id: m.national_id, opportunities: [] };
+    grouped[m.name].opportunities.push({ name: m.opportunity, key: m.oppKey, icon: m.icon, hours: m.hours });
+  });
+  const total = Object.keys(grouped).length;
+  if (total === 0) {
+    results.innerHTML = `<div class="search-empty"><div class="icon">😔</div><p>لا توجد نتائج للبحث "${q}"</p></div>`;
+    return;
+  }
+  results.innerHTML = `
+    <div style="padding:16px 24px;background:var(--cream);border-bottom:1px solid var(--border);">
+      <strong style="color:var(--primary-dark);">عدد النتائج: ${total} متطوعة</strong>
+    </div>
+    ${Object.entries(grouped).map(([name, data]) => {
+      const totalHours = data.opportunities.reduce((s, o) => s + o.hours, 0);
+      return `<div style="padding:20px 24px;border-bottom:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <h4 style="font-size:18px;color:var(--primary-dark);margin-bottom:6px;">${name}</h4>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <span class="type-badge ${data.type === 'طالبة' ? 'student' : 'teacher'}">${data.type}</span>
+              <span style="color:var(--text-light);font-size:13px;font-family:monospace;direction:ltr;">${maskID(data.national_id)}</span>
+              <span style="color:var(--text-light);font-size:13px;">• ${data.opportunities.length} مشاركة</span>
+              <span style="color:var(--gold-dark);font-weight:700;font-size:14px;">• ${totalHours} ساعة</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${data.opportunities.map(o => `<button onclick="showOpportunity('${o.key}')" style="padding:6px 14px;background:var(--cream);border:1px solid var(--border);border-radius:20px;cursor:pointer;font-family:inherit;font-size:12px;color:var(--text);display:inline-flex;gap:6px;align-items:center;"><span>${o.icon}</span> ${o.name}</button>`).join('')}
+        </div>
+      </div>`;
+    }).join('')}
+  `;
+}
+
+let currentCertData = null;
+
+function showCertificate(name, oppKey, hours) {
+  closeModal();
+  const opp = VOLUNTEER_DATA[oppKey];
+  currentCertData = { name, oppTitle: opp.meta.title, hours };
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('ar-SA-u-ca-islamic', { year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('certificate').innerHTML = `
+    <div class="cert-corner tl"></div><div class="cert-corner tr"></div>
+    <div class="cert-corner bl"></div><div class="cert-corner br"></div>
+    <div class="cert-border-outer"></div><div class="cert-border-inner"></div>
+    <div class="cert-content">
+      <div class="cert-header">
+        <div class="cert-logo">🌿</div>
+        <div class="cert-school"><h4>ثانوية أم سلمة</h4><p>المملكة العربية السعودية - وزارة التعليم</p></div>
+        <div class="cert-logo" style="background:linear-gradient(135deg,var(--gold),var(--gold-dark));">🇸🇦</div>
+      </div>
+      <h1 class="cert-title">شهادة شكر وتقدير</h1>
+      <div class="cert-divider"><div class="line"></div><span class="star">✦</span><div class="line"></div></div>
+      <p class="cert-text">تتشرف إدارة العمل التطوعي بثانوية أم سلمة بتقديم شهادة الشكر والتقدير</p>
+      <p style="font-size:16px;color:var(--text-light);">إلى المتطوعة المتميزة</p>
+      <div class="cert-name">${name}</div>
+      <p class="cert-body">
+        تقديراً لجهودها المباركة ومشاركتها الفاعلة في فرصة
+        <span class="cert-opp">"${opp.meta.title}"</span>
+        وذلك بإنجاز <span class="cert-hours">${arabicNum(hours)} ساعات</span> تطوعية
+        <br>فلها منا خالص الشكر وعظيم الامتنان، ودام عطاؤها مصدر إلهام لزميلاتها.
+      </p>
+      <div class="cert-footer">
+        <div class="cert-sig"><div class="cert-sig-line"></div><div class="cert-sig-name">منسقة العمل التطوعي</div><div class="cert-sig-role">إدارة العمل التطوعي</div></div>
+        <div class="cert-sig"><div class="cert-sig-line"></div><div class="cert-sig-name">مديرة المدرسة</div><div class="cert-sig-role">ثانوية أم سلمة</div></div>
+      </div>
+      <div class="cert-date">${dateStr}</div>
+    </div>
+  `;
+  document.getElementById('certificate-overlay').classList.add('active');
+}
+
+function closeCertificate() {
+  document.getElementById('certificate-overlay').classList.remove('active');
+}
+
+function printCertificate() { window.print(); }
+
+async function downloadCertificatePDF() {
+  const cert = document.getElementById('certificate');
+  const canvas = await html2canvas(cert, { scale: 2, backgroundColor: '#ffffff' });
+  const imgData = canvas.toDataURL('image/png');
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF('landscape', 'mm', 'a4');
+  const w = pdf.internal.pageSize.getWidth();
+  const h = pdf.internal.pageSize.getHeight();
+  pdf.addImage(imgData, 'PNG', 0, 0, w, h);
+  pdf.save(`شهادة_${currentCertData.name}.pdf`);
+}
+
+function exportToExcel() {
+  const all = getAllVolunteers();
+  const wb = XLSX.utils.book_new();
+  const summary = all.map((v, i) => ({
+    'م': i + 1, 'الاسم': v.name, 'رقم الهوية': v.national_id, 'النوع': v.type,
+    'الفرصة التطوعية': v.opportunity, 'المجال': v.category, 'الشهر': v.month || '',
+    'الساعات': v.hours, 'المدرسة': v.school
+  }));
+  const ws1 = XLSX.utils.json_to_sheet(summary);
+  ws1['!views'] = [{ RTL: true }];
+  XLSX.utils.book_append_sheet(wb, ws1, 'كل المتطوعات');
+  Object.entries(VOLUNTEER_DATA).forEach(([key, opp]) => {
+    const data = opp.volunteers.map((v, i) => ({
+      'م': i + 1, 'الاسم': v.name, 'رقم الهوية': v.national_id,
+      'النوع': v.type, 'الساعات': v.hours, 'الأيام': v.days
+    }));
+    const ws = XLSX.utils.json_to_sheet(data);
+    ws['!views'] = [{ RTL: true }];
+    XLSX.utils.book_append_sheet(wb, ws, opp.meta.title.substring(0, 25));
+  });
+  XLSX.writeFile(wb, 'بسمة_عطاء_تقرير_شامل.xlsx');
+}
+
+async function exportDashboardPDF() {
+  const dash = document.getElementById('dashboard-page');
+  const canvas = await html2canvas(dash, { scale: 1.5, backgroundColor: '#FAF7F2' });
+  const imgData = canvas.toDataURL('image/png');
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF('p', 'mm', 'a4');
+  const w = pdf.internal.pageSize.getWidth();
+  const h = (canvas.height * w) / canvas.width;
+  pdf.addImage(imgData, 'PNG', 0, 0, w, h);
+  pdf.save('بسمة_عطاء_لوحة_التحكم.pdf');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderOpportunities();
+});
+</script>
+
+</body>
+</html>
